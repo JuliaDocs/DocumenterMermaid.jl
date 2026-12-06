@@ -9,7 +9,7 @@ const MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11/+esm"
 # during the Documenter "expansion" step. The expansion of CollapsedExample re-uses the
 # standard runner for @example blocks, but creates a custom MarkdownAST block, which then
 # is dispatched on in the HTMLWriter (domify).
-abstract type MermaidExpander <: Documenter.Expanders.ExpanderPipeline end
+abstract type MermaidExpander <: Documenter.Expanders.NestedExpanderPipeline end
 Selectors.matcher(::Type{MermaidExpander}, node, page, doc) = Documenter.iscode(node, "mermaid")
 Selectors.order(::Type{MermaidExpander}) = 7.9
 function Selectors.runner(::Type{MermaidExpander}, node, page, doc)

@@ -9,5 +9,6 @@ makedocs(sitename = "DocumenterMermaid Test")
     @test isfile(index_html_file)
     s = read(index_html_file, String)
     @test contains(s, DocumenterMermaid.MERMAID)
-    @test contains(s, "<div class=\"mermaid\">")
+    # One diagram at the top level and one inside an admonition
+    @test count("<div class=\"mermaid\">", s) == 2
 end
