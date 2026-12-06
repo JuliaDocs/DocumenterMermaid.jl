@@ -6,3 +6,11 @@ graph TD
     B --> C[Server1]
     B --> D[Server2]
 ```
+
+!!! note "Admonition"
+
+    ```mermaid
+    graph LR
+        A[mermaid.js] --> B[DocumenterMermaid]
+        B --> C[Documenter]
+    ```
